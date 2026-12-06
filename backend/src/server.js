@@ -1,6 +1,7 @@
-import 'dotenv/config';
-import express from 'express';
-import mysql from 'mysql2/promise';
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const mysql = require('mysql2/promise');
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
@@ -11,15 +12,16 @@ const pool = mysql.createPool({
 });
 
 const app = express();
+app.use(cors());
 app.use(express.json());
 
 // Verifica daca serverul ruleaza si daca se poate conecta la baza de date
 app.get('/api/health', async (req, res) => {
   try {
     await pool.query('SELECT 1');
-    res.json({ status: 'ok', bazaDeDate: 'conectata' });
+    res.json({ status: 'ok', db: 'conectat' });
   } catch (err) {
-    res.status(503).json({ status: 'eroare', bazaDeDate: 'indisponibila' });
+    res.status(500).json({ status: 'eroare', db: err.message });
   }
 });
 
