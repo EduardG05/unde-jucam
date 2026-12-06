@@ -1,0 +1,18 @@
+Interogari Overpass Turbo (https://overpass-turbo.eu) folosite pentru datele initiale
+ 
+1. Terenurile de fotbal cu gazon sintetic din Bucuresti -> terenuri_osm.geojson
+ 
+[out:json][timeout:60];
+area["name"="București"]["admin_level"="4"]->.buc;
+nwr["leisure"="pitch"]["sport"="soccer"]["surface"="artificial_turf"](area.buc);
+out center tags;
+ 
+2. Limitele celor 6 sectoare -> sectoare.geojson
+ 
+[out:json][timeout:90];
+area["name"="București"]["admin_level"="4"]->.buc;
+rel["boundary"="administrative"]["name"~"Sector"](area.buc);
+out geom;
+ 
+Export: Export -> GeoJSON
+ 

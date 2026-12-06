@@ -1,0 +1,621 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.0750831,
+     44.470456
+    ]
+   },
+   "properties": {
+    "id_teren": 1,
+    "nume": "Champion Club Fotbal Arena",
+    "adresa": "Aleea Primo Nebiolo 2",
+    "sector": 1,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 1,
+    "nocturna": 1,
+    "pret_ora": 300.0,
+    "gratuit": 0,
+    "telefon": "0762 956 741"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.0615516,
+     44.4713323
+    ]
+   },
+   "properties": {
+    "id_teren": 2,
+    "nume": "Terenul de fotbal Agronomia",
+    "adresa": "Bulevardul Expozitiei 101",
+    "sector": 1,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 1,
+    "nocturna": 1,
+    "pret_ora": 250.0,
+    "gratuit": 0,
+    "telefon": "0761 266 014"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.0999673,
+     44.4778288
+    ]
+   },
+   "properties": {
+    "id_teren": 3,
+    "nume": "Nastase & Marica Sports Club",
+    "adresa": "Soseaua Pipera 38",
+    "sector": 1,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 1,
+    "nocturna": 1,
+    "pret_ora": 250.0,
+    "gratuit": 0,
+    "telefon": "0730 298 680"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.0650485,
+     44.4840771
+    ]
+   },
+   "properties": {
+    "id_teren": 4,
+    "nume": "SFR Coresi",
+    "adresa": "Strada Baiculesti 5",
+    "sector": 1,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 1,
+    "nocturna": 1,
+    "pret_ora": 250.0,
+    "gratuit": 0,
+    "telefon": "0711 900 675"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1555126,
+     44.4349926
+    ]
+   },
+   "properties": {
+    "id_teren": 5,
+    "nume": "Fotbal Club Pro Luceafarul",
+    "adresa": "Strada Sergent Serbanica Vasile",
+    "sector": 2,
+    "jucatori_echipa": 6,
+    "acoperit_iarna": 0,
+    "nocturna": 1,
+    "pret_ora": 250.0,
+    "gratuit": 0,
+    "telefon": "0745 105 228"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1432431,
+     44.4356251
+    ]
+   },
+   "properties": {
+    "id_teren": 6,
+    "nume": "Teren fotbal Parcul National",
+    "adresa": "Parcul National",
+    "sector": 2,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 0,
+    "nocturna": 1,
+    "pret_ora": 0.0,
+    "gratuit": 1,
+    "telefon": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1542194,
+     44.4386921
+    ]
+   },
+   "properties": {
+    "id_teren": 7,
+    "nume": "Teren sintetic Complexul Lia Manoliu",
+    "adresa": "Strada Sergent Serbanica Vasile",
+    "sector": 2,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 0,
+    "nocturna": 1,
+    "pret_ora": 135.0,
+    "gratuit": 0,
+    "telefon": "0311 300 150"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1507636,
+     44.4387585
+    ]
+   },
+   "properties": {
+    "id_teren": 8,
+    "nume": "Teren fotbal Astra Kids",
+    "adresa": "Bulevardul Pierre de Coubertin 11",
+    "sector": 2,
+    "jucatori_echipa": 6,
+    "acoperit_iarna": 0,
+    "nocturna": 1,
+    "pret_ora": 190.0,
+    "gratuit": 0,
+    "telefon": "0787 777 600"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1498221,
+     44.4545751
+    ]
+   },
+   "properties": {
+    "id_teren": 9,
+    "nume": "Delfin Arena",
+    "adresa": "Strada Marian Cristescu 2",
+    "sector": 2,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 1,
+    "nocturna": 1,
+    "pret_ora": 120.0,
+    "gratuit": 0,
+    "telefon": "0764 117 711"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1717262,
+     44.4009114
+    ]
+   },
+   "properties": {
+    "id_teren": 10,
+    "nume": "Parcul Sportiv Regilor",
+    "adresa": "Parcul Sportiv Regilor",
+    "sector": 3,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 0,
+    "nocturna": 1,
+    "pret_ora": 0.0,
+    "gratuit": 1,
+    "telefon": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1479847,
+     44.4080568
+    ]
+   },
+   "properties": {
+    "id_teren": 11,
+    "nume": "Teren de fotbal Fizicienilor",
+    "adresa": "Strada Fizicienilor 50",
+    "sector": 3,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 1,
+    "nocturna": 1,
+    "pret_ora": 300.0,
+    "gratuit": 0,
+    "telefon": "0767 555 500"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1338311,
+     44.4102403
+    ]
+   },
+   "properties": {
+    "id_teren": 12,
+    "nume": "Baza sportiva Vitan",
+    "adresa": "Strada Drumeagului 41",
+    "sector": 3,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 0,
+    "nocturna": 1,
+    "pret_ora": 0.0,
+    "gratuit": 1,
+    "telefon": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1883824,
+     44.4187605
+    ]
+   },
+   "properties": {
+    "id_teren": 13,
+    "nume": "Teren de fotbal",
+    "adresa": "Parcul Teilor",
+    "sector": 3,
+    "jucatori_echipa": 6,
+    "acoperit_iarna": 0,
+    "nocturna": 1,
+    "pret_ora": 0.0,
+    "gratuit": 1,
+    "telefon": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1443483,
+     44.4300741
+    ]
+   },
+   "properties": {
+    "id_teren": 14,
+    "nume": "Baza sportiva Voinicelul",
+    "adresa": "Strada Gheorghe Petrascu 43-45",
+    "sector": 3,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 0,
+    "nocturna": 1,
+    "pret_ora": 130.0,
+    "gratuit": 0,
+    "telefon": "0733 991 722"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1142073,
+     44.4032749
+    ]
+   },
+   "properties": {
+    "id_teren": 15,
+    "nume": "Tineretului Battlegrounds",
+    "adresa": "Parcul Tineretului",
+    "sector": 4,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 0,
+    "nocturna": 0,
+    "pret_ora": 0.0,
+    "gratuit": 1,
+    "telefon": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1170899,
+     44.4050181
+    ]
+   },
+   "properties": {
+    "id_teren": 16,
+    "nume": "Teren fotbal Parcul Tineretului",
+    "adresa": "Parcul Tineretului",
+    "sector": 4,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 0,
+    "nocturna": 1,
+    "pret_ora": 0.0,
+    "gratuit": 1,
+    "telefon": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.0832926,
+     44.4355132
+    ]
+   },
+   "properties": {
+    "id_teren": 17,
+    "nume": "Teren sintetic Vasile Parvan",
+    "adresa": "Strada Vasile Parvan",
+    "sector": 5,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 0,
+    "nocturna": 1,
+    "pret_ora": 200.0,
+    "gratuit": 0,
+    "telefon": "0788 249 569"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.0418914,
+     44.4136895
+    ]
+   },
+   "properties": {
+    "id_teren": 18,
+    "nume": "Complex Sportiv Steaua - terenuri sintetice",
+    "adresa": "Bulevardul Ghencea 45",
+    "sector": 6,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 0,
+    "nocturna": 0,
+    "pret_ora": 200.0,
+    "gratuit": 0,
+    "telefon": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.0285483,
+     44.4165862
+    ]
+   },
+   "properties": {
+    "id_teren": 19,
+    "nume": "AS Real New (Liceul Eugen Lovinescu)",
+    "adresa": "Strada Valea lui Mihai 6",
+    "sector": 6,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 1,
+    "nocturna": 1,
+    "pret_ora": 200.0,
+    "gratuit": 0,
+    "telefon": "0724 373 030"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.0310085,
+     44.4172946
+    ]
+   },
+   "properties": {
+    "id_teren": 20,
+    "nume": "ProSport Arena",
+    "adresa": "Strada Chilia Veche 7",
+    "sector": 6,
+    "jucatori_echipa": 7,
+    "acoperit_iarna": 1,
+    "nocturna": 1,
+    "pret_ora": 350.0,
+    "gratuit": 0,
+    "telefon": "0721 963 183"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.0152312,
+     44.4297052
+    ]
+   },
+   "properties": {
+    "id_teren": 21,
+    "nume": "BSP Arena",
+    "adresa": "Aleea Moinesti 1",
+    "sector": 6,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 1,
+    "nocturna": 1,
+    "pret_ora": 350.0,
+    "gratuit": 0,
+    "telefon": "0761 004 001"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.0419499,
+     44.4339872
+    ]
+   },
+   "properties": {
+    "id_teren": 22,
+    "nume": "AFC GeoSport",
+    "adresa": "Bulevardul Iuliu Maniu",
+    "sector": 6,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 0,
+    "nocturna": 0,
+    "pret_ora": 150.0,
+    "gratuit": 0,
+    "telefon": "0746 040 596"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.0395387,
+     44.4365098
+    ]
+   },
+   "properties": {
+    "id_teren": 23,
+    "nume": "Teren de fotbal si baschet Cheile Orzei",
+    "adresa": "Strada Munitiei 9",
+    "sector": 6,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 0,
+    "nocturna": 1,
+    "pret_ora": 0.0,
+    "gratuit": 1,
+    "telefon": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.0215437,
+     44.4369995
+    ]
+   },
+   "properties": {
+    "id_teren": 24,
+    "nume": "Clubul Sportiv Micii Fotbalisti",
+    "adresa": "Strada Dezrobirii 23",
+    "sector": 6,
+    "jucatori_echipa": 6,
+    "acoperit_iarna": 0,
+    "nocturna": 1,
+    "pret_ora": 250.0,
+    "gratuit": 0,
+    "telefon": "0765 595 357"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.0381792,
+     44.4373116
+    ]
+   },
+   "properties": {
+    "id_teren": 25,
+    "nume": "Teren de fotbal Cheile Orzei",
+    "adresa": "Strada Cheile Orzei 35",
+    "sector": 6,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 0,
+    "nocturna": 0,
+    "pret_ora": 0.0,
+    "gratuit": 1,
+    "telefon": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.0371791,
+     44.4405198
+    ]
+   },
+   "properties": {
+    "id_teren": 26,
+    "nume": "NFC Arena",
+    "adresa": "Soseaua Virtutii 22A",
+    "sector": 6,
+    "jucatori_echipa": 7,
+    "acoperit_iarna": 0,
+    "nocturna": 1,
+    "pret_ora": 350.0,
+    "gratuit": 0,
+    "telefon": "0764 106 736"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.05221,
+     44.4500025
+    ]
+   },
+   "properties": {
+    "id_teren": 27,
+    "nume": "Academia Germana de Fotbal",
+    "adresa": "Strada Larisa 2",
+    "sector": 6,
+    "jucatori_echipa": 6,
+    "acoperit_iarna": 0,
+    "nocturna": 1,
+    "pret_ora": 250.0,
+    "gratuit": 0,
+    "telefon": "0720 533 112"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.0432903,
+     44.4501636
+    ]
+   },
+   "properties": {
+    "id_teren": 28,
+    "nume": "Football Field II (Regie)",
+    "adresa": "Parcul Crangasi",
+    "sector": 6,
+    "jucatori_echipa": 5,
+    "acoperit_iarna": 0,
+    "nocturna": 1,
+    "pret_ora": 0.0,
+    "gratuit": 1,
+    "telefon": "0745 778 152"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1765 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-12-06T14:14:18Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/23705123",
+      "properties": {
+        "@id": "way/23705123",
+        "is_in:city": "București",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1432431,
+          44.4356251
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/27590575",
+      "properties": {
+        "@id": "way/27590575",
+        "access": "yes",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Teren fotbal",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.043852,
+          44.4517364
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/143759807",
+      "properties": {
+        "@id": "way/143759807",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1019776,
+          44.4566585
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/153191610",
+      "properties": {
+        "@id": "way/153191610",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1585882,
+          44.4213584
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/153191612",
+      "properties": {
+        "@id": "way/153191612",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1584116,
+          44.4214876
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/154317127",
+      "properties": {
+        "@id": "way/154317127",
+        "leisure": "pitch",
+        "name": "Teren de Fotbal",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1697708,
+          44.4270374
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/163137314",
+      "properties": {
+        "@id": "way/163137314",
+        "access": "yes",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Teren fotbal",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0430469,
+          44.4503384
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/163137316",
+      "properties": {
+        "@id": "way/163137316",
+        "access": "yes",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Teren fotbal",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0432376,
+          44.4504077
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/163137317",
+      "properties": {
+        "@id": "way/163137317",
+        "access": "yes",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Teren fotbal",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0429326,
+          44.4509503
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/163137319",
+      "properties": {
+        "@id": "way/163137319",
+        "access": "yes",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Teren fotbal",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0428665,
+          44.4507579
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/163137320",
+      "properties": {
+        "@id": "way/163137320",
+        "access": "yes",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Teren fotbal",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0432903,
+          44.4501636
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/180685612",
+      "properties": {
+        "@id": "way/180685612",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Teren de fotbal",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0831745,
+          44.435941
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/218742542",
+      "properties": {
+        "@id": "way/218742542",
+        "access": "private",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0514749,
+          44.4220682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/228949173",
+      "properties": {
+        "@id": "way/228949173",
+        "description": "Teren de Fotbal, iarbă artificială",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1498221,
+          44.4545751
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/235311506",
+      "properties": {
+        "@id": "way/235311506",
+        "access": "yes",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Teren nr. 2",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1550721,
+          44.4355612
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/235311507",
+      "properties": {
+        "@id": "way/235311507",
+        "access": "yes",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Teren nr. 3",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1554703,
+          44.435523
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/236072096",
+      "properties": {
+        "@id": "way/236072096",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Teren de Sport",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1587209,
+          44.4173667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/246409720",
+      "properties": {
+        "@id": "way/246409720",
+        "access": "private",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0419499,
+          44.4339872
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/274527429",
+      "properties": {
+        "@id": "way/274527429",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0749779,
+          44.4706589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/274527430",
+      "properties": {
+        "@id": "way/274527430",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0750831,
+          44.470456
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/305353593",
+      "properties": {
+        "@id": "way/305353593",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1443483,
+          44.4300741
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/388396555",
+      "properties": {
+        "@id": "way/388396555",
+        "access": "customers",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0418914,
+          44.4136895
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/395006198",
+      "properties": {
+        "@id": "way/395006198",
+        "access": "private",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0459758,
+          44.4619055
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/410208128",
+      "properties": {
+        "@id": "way/410208128",
+        "access": "yes",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1171995,
+          44.4054595
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/410208130",
+      "properties": {
+        "@id": "way/410208130",
+        "access": "yes",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1170899,
+          44.4050181
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/412096075",
+      "properties": {
+        "@id": "way/412096075",
+        "leisure": "pitch",
+        "lit": "no",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1116444,
+          44.4304648
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/456460822",
+      "properties": {
+        "@id": "way/456460822",
+        "access": "private",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0402605,
+          44.4546091
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/461728959",
+      "properties": {
+        "@id": "way/461728959",
+        "access": "customers",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0310085,
+          44.4172946
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/509811720",
+      "properties": {
+        "@id": "way/509811720",
+        "access": "yes",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1142073,
+          44.4032749
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/523456313",
+      "properties": {
+        "@id": "way/523456313",
+        "access": "customers",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0809038,
+          44.4855566
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/575679990",
+      "properties": {
+        "@id": "way/575679990",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Stadionul Coresi",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0650485,
+          44.4840771
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/685112367",
+      "properties": {
+        "@id": "way/685112367",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Apollo",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1477475,
+          44.4353715
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/697168722",
+      "properties": {
+        "@id": "way/697168722",
+        "access": "permissive",
+        "leisure": "pitch",
+        "lit": "no",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0381792,
+          44.4373116
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/700746957",
+      "properties": {
+        "@id": "way/700746957",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1446241,
+          44.4301073
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/704982963",
+      "properties": {
+        "@id": "way/704982963",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.05221,
+          44.4500025
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/706474720",
+      "properties": {
+        "@id": "way/706474720",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0444496,
+          44.4140072
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/706474721",
+      "properties": {
+        "@id": "way/706474721",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0447136,
+          44.413995
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/706474722",
+      "properties": {
+        "@id": "way/706474722",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0449805,
+          44.4139827
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/709195222",
+      "properties": {
+        "@id": "way/709195222",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.062314,
+          44.4717
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/723974758",
+      "properties": {
+        "@id": "way/723974758",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1475777,
+          44.4086124
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/723974759",
+      "properties": {
+        "@id": "way/723974759",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1481085,
+          44.4082509
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/723974760",
+      "properties": {
+        "@id": "way/723974760",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1479847,
+          44.4080568
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/765159800",
+      "properties": {
+        "@id": "way/765159800",
+        "leisure": "pitch",
+        "lit": "yes",
+        "opening_hours": "24/7",
+        "source": "survey",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1026523,
+          44.4762637
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/793180319",
+      "properties": {
+        "@id": "way/793180319",
+        "leisure": "pitch",
+        "lit": "no",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0613288,
+          44.4717572
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/793180320",
+      "properties": {
+        "@id": "way/793180320",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.061438,
+          44.4715489
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/793180321",
+      "properties": {
+        "@id": "way/793180321",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0615516,
+          44.4713323
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/813656045",
+      "properties": {
+        "@id": "way/813656045",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0371791,
+          44.4405198
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/813656046",
+      "properties": {
+        "@id": "way/813656046",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0371406,
+          44.441261
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/813656060",
+      "properties": {
+        "@id": "way/813656060",
+        "access": "yes",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0395387,
+          44.4365098
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/813878673",
+      "properties": {
+        "@id": "way/813878673",
+        "access": "customers",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0306857,
+          44.4178332
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/813907367",
+      "properties": {
+        "@id": "way/813907367",
+        "access": "customers",
+        "is_in:city": "București",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0544818,
+          44.4373813
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/813947736",
+      "properties": {
+        "@id": "way/813947736",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Teren de fotbal",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0832926,
+          44.4355132
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/816277124",
+      "properties": {
+        "@id": "way/816277124",
+        "access": "yes",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Teren nr. 4",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1542194,
+          44.4386921
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/816277125",
+      "properties": {
+        "@id": "way/816277125",
+        "access": "private",
+        "leisure": "pitch",
+        "lit": "no",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1549182,
+          44.4389021
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/816277140",
+      "properties": {
+        "@id": "way/816277140",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1507636,
+          44.4387585
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/816277142",
+      "properties": {
+        "@id": "way/816277142",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Stadionul Electroaparataj",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1498643,
+          44.437758
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/816277152",
+      "properties": {
+        "@id": "way/816277152",
+        "access": "yes",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Teren nr. 1",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1555126,
+          44.4349926
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/837565199",
+      "properties": {
+        "@id": "way/837565199",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1040073,
+          44.4146338
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/837565201",
+      "properties": {
+        "@id": "way/837565201",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1041131,
+          44.4148818
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/875740116",
+      "properties": {
+        "@id": "way/875740116",
+        "access": "private",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0509839,
+          44.4262642
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/877537730",
+      "properties": {
+        "@id": "way/877537730",
+        "indoor": "no",
+        "leisure": "pitch",
+        "lit": "no",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0613764,
+          44.4947346
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/877977081",
+      "properties": {
+        "@id": "way/877977081",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0433603,
+          44.486807
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/885503357",
+      "properties": {
+        "@id": "way/885503357",
+        "leisure": "pitch",
+        "opening_hours": "24/7",
+        "source": "survey",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0997964,
+          44.4771846
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/897082331",
+      "properties": {
+        "@id": "way/897082331",
+        "leisure": "pitch",
+        "lit": "no",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0471291,
+          44.4178658
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/898065806",
+      "properties": {
+        "@id": "way/898065806",
+        "covered": "yes",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0285483,
+          44.4165862
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/918849789",
+      "properties": {
+        "@id": "way/918849789",
+        "building:levels": "2",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0215437,
+          44.4369995
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/920925194",
+      "properties": {
+        "@id": "way/920925194",
+        "access": "permissive",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Teren de Fotbal",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1883824,
+          44.4187605
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/920925195",
+      "properties": {
+        "@id": "way/920925195",
+        "access": "permissive",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Teren de Fotbal",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1885151,
+          44.4189707
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/951763885",
+      "properties": {
+        "@id": "way/951763885",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0908482,
+          44.4410722
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/959194551",
+      "properties": {
+        "@id": "way/959194551",
+        "access": "private",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1186025,
+          44.4075291
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/974576012",
+      "properties": {
+        "@id": "way/974576012",
+        "access": "yes",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1717262,
+          44.4009114
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/977601454",
+      "properties": {
+        "@id": "way/977601454",
+        "access": "private",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0619159,
+          44.4177214
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1082697083",
+      "properties": {
+        "@id": "way/1082697083",
+        "access": "private",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0433271,
+          44.4598855
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1154102422",
+      "properties": {
+        "@id": "way/1154102422",
+        "access": "yes",
+        "addr:city": "București",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1349,
+          44.4112305
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1154102427",
+      "properties": {
+        "@id": "way/1154102427",
+        "access": "yes",
+        "addr:city": "București",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1336964,
+          44.4103684
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1154102428",
+      "properties": {
+        "@id": "way/1154102428",
+        "access": "yes",
+        "addr:city": "București",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1338311,
+          44.4102403
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1154313155",
+      "properties": {
+        "@id": "way/1154313155",
+        "access": "customers",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0806206,
+          44.4102035
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1156818520",
+      "properties": {
+        "@id": "way/1156818520",
+        "access": "yes",
+        "leisure": "pitch",
+        "lit": "no",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0343237,
+          44.4323768
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1177919778",
+      "properties": {
+        "@id": "way/1177919778",
+        "access": "customers",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0808975,
+          44.485774
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1188804435",
+      "properties": {
+        "@id": "way/1188804435",
+        "access": "customers",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602255,
+          44.4798008
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1188804436",
+      "properties": {
+        "@id": "way/1188804436",
+        "access": "customers",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0604379,
+          44.479855
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1208497087",
+      "properties": {
+        "@id": "way/1208497087",
+        "access": "yes",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.154723,
+          44.4398086
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1216735989",
+      "properties": {
+        "@id": "way/1216735989",
+        "access": "permissive",
+        "addr:city": "București",
+        "addr:housenumber": "6",
+        "addr:postcode": "050864",
+        "addr:street": "Strada Ion Creangă",
+        "covered": "no",
+        "fee": "no",
+        "indoor": "no",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0817743,
+          44.4238126
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1290068391",
+      "properties": {
+        "@id": "way/1290068391",
+        "access": "private",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0373846,
+          44.4152674
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1300099723",
+      "properties": {
+        "@id": "way/1300099723",
+        "access": "customers",
+        "covered": "yes",
+        "height": "3",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0157349,
+          44.4297764
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1300099724",
+      "properties": {
+        "@id": "way/1300099724",
+        "access": "customers",
+        "covered": "yes",
+        "height": "3",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0152312,
+          44.4297052
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1313057471",
+      "properties": {
+        "@id": "way/1313057471",
+        "access": "private",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0511763,
+          44.4262887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1486963350",
+      "properties": {
+        "@id": "way/1486963350",
+        "access": "yes",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1145834,
+          44.4036755
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1532228533",
+      "properties": {
+        "@id": "way/1532228533",
+        "access": "customers",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1140048,
+          44.4200207
+        ]
+      }
+    }
+  ]
+}
