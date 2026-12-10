@@ -1,3 +1,5 @@
+import { CONTUR_BUCURESTI } from "./contur-bucuresti.js";
+
 const harta = document.querySelector("#harta");
 const cautare = document.querySelector("#cautare-jucator");
 const lista = document.querySelector("#lista-jucatori");
@@ -5,6 +7,9 @@ const btnClick = document.querySelector("#btn-click");
 const btnCalculeaza = document.querySelector("#btn-calculeaza");
 const modDeplasare = document.querySelector("#mod-deplasare");
 const mesaj = document.querySelector("#mesaj-tp");
+
+const MIN_JUCATORI = 2;
+const MAX_JUCATORI = 10;
 
 const [Graphic, GraphicsLayer] = await $arcgis.import([
   "@arcgis/core/Graphic.js",
@@ -30,6 +35,24 @@ function simbolJucator() {
   };
 }
 
+function afiseazaMesaj(text, eroare) {
+  mesaj.textContent = text;
+  mesaj.classList.toggle("eroare", eroare);
+}
+
+function inBucuresti(lon, lat) {
+  let inauntru = false;
+  for (let i = 0, j = CONTUR_BUCURESTI.length - 1; i < CONTUR_BUCURESTI.length; j = i++) {
+    const [xi, yi] = CONTUR_BUCURESTI[i];
+    const [xj, yj] = CONTUR_BUCURESTI[j];
+    const intersecteaza = (yi > lat) !== (yj > lat) && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi;
+    if (intersecteaza) {
+      inauntru = !inauntru;
+    }
+  }
+  return inauntru;
+}
+
 function afiseazaLista() {
   lista.innerHTML = "";
   jucatori.forEach((jucator, index) => {
@@ -47,6 +70,14 @@ function afiseazaLista() {
 }
 
 function adaugaJucator(punct, eticheta) {
+  if (jucatori.length >= MAX_JUCATORI) {
+    afiseazaMesaj("Poti adauga cel mult " + MAX_JUCATORI + " jucatori.", true);
+    return;
+  }
+  if (!inBucuresti(punct.longitude, punct.latitude)) {
+    afiseazaMesaj("Locatia este in afara Bucurestiului.", true);
+    return;
+  }
   const id = urmatorulId++;
   const grafic = new Graphic({
     geometry: punct,
@@ -56,6 +87,7 @@ function adaugaJucator(punct, eticheta) {
   stratJucatori.add(grafic);
   jucatori.push({ id: id, eticheta: eticheta, grafic: grafic });
   afiseazaLista();
+  afiseazaMesaj("", false);
 }
 
 function stergeJucator(id) {
@@ -63,6 +95,7 @@ function stergeJucator(id) {
   stratJucatori.remove(jucator.grafic);
   jucatori = jucatori.filter((j) => j.id !== id);
   afiseazaLista();
+  afiseazaMesaj("", false);
 }
 
 btnClick.addEventListener("click", () => {
@@ -89,6 +122,10 @@ cautare.addEventListener("arcgisSelectResult", (event) => {
 });
 
 btnCalculeaza.addEventListener("click", () => {
+  if (jucatori.length < MIN_JUCATORI) {
+    afiseazaMesaj("Adauga cel putin " + MIN_JUCATORI + " jucatori.", true);
+    return;
+  }
   const date = {
     mod: modDeplasare.value,
     jucatori: jucatori.map((j) => ({
@@ -97,5 +134,5 @@ btnCalculeaza.addEventListener("click", () => {
     }))
   };
   console.log(date);
-  mesaj.textContent = jucatori.length + " jucatori adaugati.";
+  afiseazaMesaj(jucatori.length + " jucatori, locatii valide.", false);
 });

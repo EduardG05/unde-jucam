@@ -79,3 +79,8 @@ arcgis-map {
   margin: 10px 0 0;
   color: #264653;
 }
+
+#mesaj-tp.eroare {
+  color: #b23a48;
+  font-weight: bold;
+}
