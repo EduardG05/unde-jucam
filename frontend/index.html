@@ -9,7 +9,22 @@
   <script type="module" src="https://js.arcgis.com/5.1/"></script>
 </head>
 <body>
-  <arcgis-map basemap="arcgis/streets" center="26.10, 44.43" zoom="11"></arcgis-map>
+  <arcgis-map id="harta" basemap="arcgis/streets" center="26.10, 44.43" zoom="11"></arcgis-map>
   <script type="module" src="js/main.js"></script>
+  <div id="panou-tp" class="panou">
+    <h2>Terenul potrivit</h2>
+    <p class="ajutor">Adauga locatiile jucatorilor cu click pe harta sau cautand o adresa.</p>
+    <arcgis-search id="cautare-jucator" reference-element="harta" popup-disabled result-graphic-disabled></arcgis-search>
+    <button id="btn-click" type="button">Adauga cu click pe harta</button>
+    <ul id="lista-jucatori"></ul>
+    <label for="mod-deplasare">Mod de deplasare</label>
+    <select id="mod-deplasare">
+      <option value="masina">Masina</option>
+      <option value="pe_jos">Pe jos</option>
+    </select>
+    <button id="btn-calculeaza" type="button">Gaseste terenul potrivit</button>
+    <p id="mesaj-tp"></p>
+  </div>
+  <script type="module" src="js/terenul-potrivit.js"></script>
 </body>
 </html>

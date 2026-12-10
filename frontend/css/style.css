@@ -8,3 +8,74 @@ arcgis-map {
   display: block;
   height: 100%;
 }
+.panou {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 300px;
+  max-height: calc(100% - 30px);
+  overflow-y: auto;
+  background: #ffffff;
+  padding: 12px 14px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  z-index: 10;
+}
+
+.panou h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.panou .ajutor {
+  margin: 0 0 10px;
+  color: #555555;
+}
+
+.panou button,
+.panou select {
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.panou button.activ {
+  background: #2a9d8f;
+  color: #ffffff;
+}
+
+.panou label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+#lista-jucatori {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#lista-jucatori li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+#lista-jucatori li button {
+  width: auto;
+  margin: 0;
+  padding: 3px 8px;
+}
+
+#mesaj-tp {
+  margin: 10px 0 0;
+  color: #264653;
+}
