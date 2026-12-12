@@ -1,15 +1,12 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const mysql = require('mysql2/promise');
+const pool = require('./db');
 
-const pool = mysql.createPool({
-  host: process.env.DB_HOST,
-  port: Number(process.env.DB_PORT) || 3306,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
-});
+if (!process.env.JWT_SECRET) {
+  console.error('Lipseste JWT_SECRET din .env');
+  process.exit(1);
+}
 
 const app = express();
 app.use(cors());
@@ -23,6 +20,18 @@ app.get('/api/health', async (req, res) => {
   } catch (err) {
     res.status(500).json({ status: 'eroare', db: err.message });
   }
+});
+
+// Rutele aplicatiei
+app.use('/api/auth', require('./routes/auth'));
+
+// Orice eroare neprinsa ajunge aici
+app.use((err, req, res, next) => {
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ eroare: 'Datele trimise nu sunt JSON valid' });
+  }
+  console.error(err);
+  res.status(500).json({ eroare: 'Eroare interna a serverului' });
 });
 
 const port = Number(process.env.PORT) || 3000;
