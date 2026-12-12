@@ -153,4 +153,127 @@ router.patch('/:id/anulare', autentificat, async (req, res) => {
   res.json({ id_meci: idMeci, status: 'anulat' });
 });
 
+// Numarul de locuri ocupate ale unui meci (randurile din participari)
+async function locuriOcupate(conexiune, idMeci) {
+  const [randuri] = await conexiune.execute(
+    'SELECT COUNT(*) AS ocupate FROM participari WHERE id_meci = ?',
+    [idMeci]
+  );
+  return randuri[0].ocupate;
+}
+
+// POST /api/meciuri/:id/participari - inscriere la meci (autentificat)
+// Urmeaza diagrama de activitati 2 din documentatie.
+router.post('/:id/participari', autentificat, async (req, res) => {
+  const idMeci = idValid(req.params.id);
+  if (!idMeci) {
+    return res.status(400).json({ eroare: 'Id-ul meciului nu e valid' });
+  }
+  const idUtilizator = req.utilizator.id_utilizator;
+
+  // Totul intr-o tranzactie. FOR UPDATE "blocheaza" randul meciului pana la COMMIT,
+  // ca doi utilizatori sa nu poata ocupa in acelasi timp ultimul loc.
+  const conexiune = await pool.getConnection();
+  try {
+    await conexiune.beginTransaction();
+
+    const [randuri] = await conexiune.execute(
+      'SELECT locuri_totale, status, data_ora <= NOW() AS trecut FROM meciuri WHERE id_meci = ? FOR UPDATE',
+      [idMeci]
+    );
+    const meci = randuri[0];
+
+    if (!meci) {
+      await conexiune.rollback();
+      return res.status(404).json({ eroare: 'Meciul nu exista' });
+    }
+    if (meci.status === 'anulat') {
+      await conexiune.rollback();
+      return res.status(409).json({ eroare: 'Meciul a fost anulat' });
+    }
+    if (meci.trecut) {
+      await conexiune.rollback();
+      return res.status(409).json({ eroare: 'Meciul a trecut' });
+    }
+
+    const [inscris] = await conexiune.execute(
+      'SELECT 1 FROM participari WHERE id_meci = ? AND id_utilizator = ?',
+      [idMeci, idUtilizator]
+    );
+    if (inscris.length > 0) {
+      await conexiune.rollback();
+      return res.status(409).json({ eroare: 'Esti deja inscris la acest meci' });
+    }
+
+    const ocupate = await locuriOcupate(conexiune, idMeci);
+    if (ocupate >= meci.locuri_totale) {
+      await conexiune.rollback();
+      return res.status(409).json({ eroare: 'Meciul este plin' });
+    }
+
+    await conexiune.execute(
+      'INSERT INTO participari (id_meci, id_utilizator) VALUES (?, ?)',
+      [idMeci, idUtilizator]
+    );
+    await conexiune.commit();
+
+    res.status(201).json({
+      id_meci: idMeci,
+      mesaj: 'Te-ai inscris la meci',
+      locuri_ocupate: ocupate + 1,
+      locuri_libere: meci.locuri_totale - ocupate - 1,
+    });
+  } catch (err) {
+    await conexiune.rollback();
+    throw err;
+  } finally {
+    conexiune.release();
+  }
+});
+
+// DELETE /api/meciuri/:id/participari - retragere din meci (autentificat)
+router.delete('/:id/participari', autentificat, async (req, res) => {
+  const idMeci = idValid(req.params.id);
+  if (!idMeci) {
+    return res.status(400).json({ eroare: 'Id-ul meciului nu e valid' });
+  }
+  const idUtilizator = req.utilizator.id_utilizator;
+
+  const [randuri] = await pool.execute(
+    'SELECT id_organizator, locuri_totale, status, data_ora <= NOW() AS trecut FROM meciuri WHERE id_meci = ?',
+    [idMeci]
+  );
+  const meci = randuri[0];
+
+  if (!meci) {
+    return res.status(404).json({ eroare: 'Meciul nu exista' });
+  }
+  if (meci.status === 'anulat') {
+    return res.status(409).json({ eroare: 'Meciul a fost anulat' });
+  }
+  if (meci.trecut) {
+    return res.status(409).json({ eroare: 'Meciul a trecut' });
+  }
+  // Organizatorul nu se retrage din propriul meci: daca nu mai vrea, il anuleaza
+  if (meci.id_organizator === idUtilizator) {
+    return res.status(409).json({ eroare: 'Organizatorul nu se poate retrage. Poti anula meciul.' });
+  }
+
+  const [rezultat] = await pool.execute(
+    'DELETE FROM participari WHERE id_meci = ? AND id_utilizator = ?',
+    [idMeci, idUtilizator]
+  );
+  if (rezultat.affectedRows === 0) {
+    return res.status(404).json({ eroare: 'Nu esti inscris la acest meci' });
+  }
+
+  const ocupate = await locuriOcupate(pool, idMeci);
+  res.json({
+    id_meci: idMeci,
+    mesaj: 'Te-ai retras din meci',
+    locuri_ocupate: ocupate,
+    locuri_libere: meci.locuri_totale - ocupate,
+  });
+});
+
 module.exports = router;
