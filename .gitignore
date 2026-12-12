@@ -157,4 +157,6 @@ vite.config.ts.timestamp-*
 .nx/migrate-runs
 
 # Cheia frontend
-frontend/js/config.js*:Zone.Identifier
+frontend/js/config.js
+
+*:Zone.Identifier
