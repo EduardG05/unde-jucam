@@ -1,3 +1,4 @@
+import { sablonPopup } from "./popup.js";
 const harta = document.querySelector("#harta");
 const filtruJucatori = document.querySelector("#filtru-jucatori");
 const filtruSector = document.querySelector("#filtru-sector");
@@ -26,6 +27,7 @@ const terenuri = new FeatureLayer({
   url: "https://services3.arcgis.com/g2xj9oAyh6ZeDSBA/arcgis/rest/services/terenuri_v2/FeatureServer/0",
   title: "Terenuri",
   outFields: ["*"],
+  popupTemplate: sablonPopup,
   renderer: {
     type: "unique-value",
     field: "gratuit",
