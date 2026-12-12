@@ -1,5 +1,8 @@
 export const sablonPopup = {
   title: "{nume}",
+  actions: [
+    { type: "button", id: "vezi-meciuri", title: "Vezi meciuri", icon: "calendar" }
+  ],
   content: [
     {
       type: "fields",
