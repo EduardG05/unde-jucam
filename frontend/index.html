@@ -11,6 +11,34 @@
 <body>
   <arcgis-map id="harta" basemap="arcgis/streets" center="26.10, 44.43" zoom="11"></arcgis-map>
   <script type="module" src="js/main.js"></script>
+  <div id="panou-filtre" class="panou">
+    <h2>Filtre</h2>
+    <label for="filtru-jucatori">Jucatori pe echipa</label>
+    <select id="filtru-jucatori">
+      <option value="">Toate</option>
+      <option value="5">5 vs 5</option>
+      <option value="6">6 vs 6</option>
+      <option value="7">7 vs 7</option>
+      <option value="11">11 vs 11</option>
+    </select>
+    <label for="filtru-sector">Sector</label>
+    <select id="filtru-sector">
+      <option value="">Toate</option>
+      <option value="1">Sectorul 1</option>
+      <option value="2">Sectorul 2</option>
+      <option value="3">Sectorul 3</option>
+      <option value="4">Sectorul 4</option>
+      <option value="5">Sectorul 5</option>
+      <option value="6">Sectorul 6</option>
+    </select>
+    <label for="filtru-pret">Pret maxim pe ora (lei)</label>
+    <input id="filtru-pret" type="number" min="0" step="10" placeholder="Oricat">
+    <label class="bifa"><input id="filtru-balon" type="checkbox"> Acoperit cu balon iarna</label>
+    <label class="bifa"><input id="filtru-nocturna" type="checkbox"> Nocturna</label>
+    <label class="bifa"><input id="filtru-gratuit" type="checkbox"> Doar terenuri gratuite</label>
+    <button id="btn-reseteaza" type="button">Reseteaza filtrele</button>
+    <p id="mesaj-filtre"></p>
+  </div>
   <div id="panou-tp" class="panou">
     <h2>Terenul potrivit</h2>
     <p class="ajutor">Adauga locatiile jucatorilor cu click pe harta sau cautand o adresa.</p>

@@ -84,3 +84,30 @@ arcgis-map {
   color: #b23a48;
   font-weight: bold;
 }
+
+#panou-filtre {
+  top: auto;
+  right: auto;
+  bottom: 30px;
+  left: 15px;
+  width: 260px;
+}
+
+#panou-filtre input[type="number"] {
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+#panou-filtre label.bifa {
+  font-weight: normal;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+#mesaj-filtre {
+  margin: 10px 0 0;
+  color: #264653;
+}
