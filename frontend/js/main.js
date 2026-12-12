@@ -12,9 +12,29 @@ const FeatureLayer = await $arcgis.import("@arcgis/core/layers/FeatureLayer.js")
 
 await harta.viewOnReady();
 
+function simbolTeren(culoare) {
+  return {
+    type: "simple-marker",
+    style: "circle",
+    color: culoare,
+    size: 11,
+    outline: { color: [255, 255, 255], width: 1.5 }
+  };
+}
+
 const terenuri = new FeatureLayer({
   url: "https://services3.arcgis.com/g2xj9oAyh6ZeDSBA/arcgis/rest/services/terenuri_v2/FeatureServer/0",
-  outFields: ["*"]
+  title: "Terenuri",
+  outFields: ["*"],
+  renderer: {
+    type: "unique-value",
+    field: "gratuit",
+    legendOptions: { title: "Acces" },
+    uniqueValueInfos: [
+      { value: 1, label: "Gratuit", symbol: simbolTeren([42, 157, 143]) },
+      { value: 0, label: "Cu plata", symbol: simbolTeren([233, 161, 59]) }
+    ]
+  }
 });
 
 harta.map.add(terenuri);

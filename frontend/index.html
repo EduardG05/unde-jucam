@@ -9,7 +9,11 @@
   <script type="module" src="https://js.arcgis.com/5.1/"></script>
 </head>
 <body>
-  <arcgis-map id="harta" basemap="arcgis/streets" center="26.10, 44.43" zoom="11"></arcgis-map>
+  <arcgis-map id="harta" basemap="arcgis/streets" center="26.10, 44.43" zoom="11">
+    <arcgis-expand slot="bottom-right" expand-icon="legend" expand-tooltip="Legenda">
+      <arcgis-legend></arcgis-legend>
+    </arcgis-expand>
+  </arcgis-map>
   <script type="module" src="js/main.js"></script>
   <div id="panou-filtre" class="panou">
     <h2>Filtre</h2>
