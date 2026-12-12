@@ -24,6 +24,7 @@ app.get('/api/health', async (req, res) => {
 
 // Rutele aplicatiei
 app.use('/api/auth', require('./routes/auth'));
+app.use('/api/meciuri', require('./routes/meciuri'));
 
 // Orice eroare neprinsa ajunge aici
 app.use((err, req, res, next) => {

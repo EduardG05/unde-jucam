@@ -10,6 +10,8 @@ const pool = mysql.createPool({
   // Necesar pentru MySQL 8 (autentificarea caching_sha2_password).
   // Serverul MySQL e pe acelasi calculator (localhost), deci e sigur.
   allowPublicKeyRetrieval: true,
+  // Datele si orele vin ca text (ex. "2026-12-20 19:00:00"), nu convertite in UTC
+  dateStrings: true,
 });
 
 module.exports = pool;
