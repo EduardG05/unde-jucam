@@ -10,10 +10,13 @@ const mesaj = document.querySelector("#mesaj-tp");
 
 const MIN_JUCATORI = 2;
 const MAX_JUCATORI = 10;
+const NUMAR_TERENURI = 8;
+const RAZA_KM = 20;
 
-const [Graphic, GraphicsLayer] = await $arcgis.import([
+const [Graphic, GraphicsLayer, Point] = await $arcgis.import([
   "@arcgis/core/Graphic.js",
-  "@arcgis/core/layers/GraphicsLayer.js"
+  "@arcgis/core/layers/GraphicsLayer.js",
+  "@arcgis/core/geometry/Point.js"
 ]);
 
 await harta.viewOnReady();
@@ -121,9 +124,64 @@ cautare.addEventListener("arcgisSelectResult", (event) => {
   cautare.clear();
 });
 
-btnCalculeaza.addEventListener("click", () => {
+function gasesteStratTerenuri() {
+  return harta.map.layers.find((strat) => strat.url && strat.url.includes("terenuri_v2"));
+}
+
+function centrulGrupului() {
+  const lat = jucatori.reduce((suma, j) => suma + j.grafic.geometry.latitude, 0) / jucatori.length;
+  const lon = jucatori.reduce((suma, j) => suma + j.grafic.geometry.longitude, 0) / jucatori.length;
+  return { lat: lat, lon: lon };
+}
+
+function distantaKm(lat1, lon1, lat2, lon2) {
+  const rad = Math.PI / 180;
+  const dLat = (lat2 - lat1) * rad;
+  const dLon = (lon2 - lon1) * rad;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+async function cautaTerenuriApropiate(centru) {
+  const strat = gasesteStratTerenuri();
+  if (!strat) {
+    throw new Error("stratul Terenuri nu este incarcat");
+  }
+  const interogare = strat.createQuery();
+  interogare.geometry = new Point({ longitude: centru.lon, latitude: centru.lat });
+  interogare.distance = RAZA_KM;
+  interogare.units = "kilometers";
+  interogare.spatialRelationship = "intersects";
+  interogare.returnGeometry = true;
+  interogare.outFields = ["id_teren", "nume"];
+  interogare.outSpatialReference = { wkid: 4326 };
+  const rezultat = await strat.queryFeatures(interogare);
+  const terenuri = rezultat.features.map((f) => ({
+    id_teren: f.attributes.id_teren,
+    nume: f.attributes.nume,
+    lat: f.geometry.latitude,
+    lon: f.geometry.longitude,
+    distanta: distantaKm(centru.lat, centru.lon, f.geometry.latitude, f.geometry.longitude)
+  }));
+  terenuri.sort((a, b) => a.distanta - b.distanta);
+  return terenuri.slice(0, NUMAR_TERENURI);
+}
+
+btnCalculeaza.addEventListener("click", async () => {
   if (jucatori.length < MIN_JUCATORI) {
     afiseazaMesaj("Adauga cel putin " + MIN_JUCATORI + " jucatori.", true);
+    return;
+  }
+  const centru = centrulGrupului();
+  let terenuri;
+  try {
+    terenuri = await cautaTerenuriApropiate(centru);
+  } catch (eroare) {
+    afiseazaMesaj("Nu am putut citi terenurile: " + eroare.message, true);
+    return;
+  }
+  if (terenuri.length === 0) {
+    afiseazaMesaj("Niciun teren nu respecta filtrele in apropierea grupului.", true);
     return;
   }
   const date = {
@@ -131,8 +189,15 @@ btnCalculeaza.addEventListener("click", () => {
     jucatori: jucatori.map((j) => ({
       lat: j.grafic.geometry.latitude,
       lon: j.grafic.geometry.longitude
+    })),
+    terenuri: terenuri.map((t) => ({
+      id_teren: t.id_teren,
+      nume: t.nume,
+      lat: t.lat,
+      lon: t.lon
     }))
   };
   console.log(date);
-  afiseazaMesaj(jucatori.length + " jucatori, locatii valide.", false);
+  console.table(terenuri.map((t) => ({ nume: t.nume, distanta_km: t.distanta.toFixed(2) })));
+  afiseazaMesaj(terenuri.length + " terenuri candidate pentru " + jucatori.length + " jucatori.", false);
 });
