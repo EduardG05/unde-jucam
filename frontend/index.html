@@ -9,6 +9,35 @@
   <script type="module" src="https://js.arcgis.com/5.1/"></script>
 </head>
 <body>
+  <nav id="meniu">
+    <span id="meniu-titlu">Unde jucam?</span>
+    <button type="button" class="meniu-link activ" id="meniu-harta">Harta</button>
+    <button type="button" class="meniu-link" id="meniu-meciuri" hidden disabled title="Disponibil in curand">Meciurile mele</button>
+    <button type="button" class="meniu-link" id="meniu-admin" hidden disabled title="Disponibil in curand">Administrare</button>
+    <div id="meniu-cont">
+      <button type="button" class="meniu-link" id="btn-meniu-cont">Autentificare</button>
+      <div id="panou-cont" class="panou" hidden>
+        <div id="cont-formular">
+          <h2 id="titlu-cont">Autentificare</h2>
+          <form id="form-cont">
+            <label id="eticheta-nume" for="cont-nume" hidden>Nume</label>
+            <input type="text" id="cont-nume" autocomplete="name" hidden>
+            <label for="cont-email">Email</label>
+            <input type="email" id="cont-email" required autocomplete="email">
+            <label for="cont-parola">Parola</label>
+            <input type="password" id="cont-parola" required>
+            <button type="submit" id="btn-trimite-cont">Intra in cont</button>
+          </form>
+          <p class="ajutor"><a href="#" id="link-schimba-mod">Nu ai cont? Creeaza unul</a></p>
+        </div>
+        <div id="cont-conectat" hidden>
+          <p id="text-conectat"></p>
+          <button type="button" id="btn-deconectare">Deconectare</button>
+        </div>
+        <p id="mesaj-cont"></p>
+      </div>
+    </div>
+  </nav>
   <arcgis-map id="harta" basemap="arcgis/streets" center="26.10, 44.43" zoom="11">
     <arcgis-search id="cautare-adresa" slot="top-left"></arcgis-search>
     <arcgis-locate slot="top-left"></arcgis-locate>
@@ -60,5 +89,6 @@
     <p id="mesaj-tp"></p>
   </div>
   <script type="module" src="js/terenul-potrivit.js"></script>
+  <script type="module" src="js/cont.js"></script>
 </body>
 </html>

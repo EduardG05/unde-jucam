@@ -6,14 +6,14 @@ html, body {
 
 arcgis-map {
   display: block;
-  height: 100%;
+  height: calc(100% - 46px);
 }
 .panou {
   position: absolute;
-  top: 15px;
+  top: 61px;
   right: 15px;
   width: 300px;
-  max-height: calc(100% - 30px);
+  max-height: calc(100% - 76px);
   overflow-y: auto;
   background: #ffffff;
   padding: 12px 14px;
@@ -110,4 +110,93 @@ arcgis-map {
 #mesaj-filtre {
   margin: 10px 0 0;
   color: #264653;
+}
+
+#meniu {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 46px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  background: #264653;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+#meniu [hidden] {
+  display: none;
+}
+
+#meniu-titlu {
+  margin-right: 14px;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.meniu-link {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #e9f1ef;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.meniu-link:hover:not(:disabled),
+.meniu-link.activ {
+  background: #2a9d8f;
+  color: #ffffff;
+}
+
+.meniu-link:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+#meniu-cont {
+  position: relative;
+}
+
+#panou-cont {
+  top: calc(100% + 8px);
+  right: auto;
+  left: 0;
+  width: 260px;
+  max-height: none;
+  overflow: visible;
+  z-index: 20;
+}
+
+#panou-cont input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 7px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+#panou-cont .ajutor {
+  margin: 10px 0 0;
+}
+
+#panou-cont a {
+  color: #2a9d8f;
+}
+
+#text-conectat {
+  margin: 0;
+  font-weight: bold;
+}
+
+#mesaj-cont {
+  margin: 10px 0 0;
+  color: #264653;
+}
+
+#mesaj-cont.eroare {
+  color: #b23a48;
+  font-weight: bold;
 }
