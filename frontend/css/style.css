@@ -200,3 +200,79 @@ arcgis-map {
   color: #b23a48;
   font-weight: bold;
 }
+
+#dialog-meci {
+  width: 320px;
+  padding: 16px 18px;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+#dialog-meci::backdrop {
+  background: rgba(38, 70, 83, 0.45);
+}
+
+#dialog-meci [hidden] {
+  display: none;
+}
+
+#dialog-meci h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+#meci-teren {
+  margin: 0 0 6px;
+  color: #2a9d8f;
+  font-weight: bold;
+}
+
+#dialog-meci label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+#dialog-meci input,
+#dialog-meci select,
+#dialog-meci textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 7px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+#dialog-meci button {
+  padding: 7px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.butoane-dialog {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+#btn-creeaza-meci {
+  border: none;
+  border-radius: 4px;
+  background: #2a9d8f;
+  color: #ffffff;
+}
+
+#mesaj-meci {
+  margin: 10px 0 0;
+  color: #264653;
+}
+
+#mesaj-meci.eroare {
+  color: #b23a48;
+  font-weight: bold;
+}

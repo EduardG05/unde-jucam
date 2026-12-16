@@ -90,5 +90,37 @@
   </div>
   <script type="module" src="js/terenul-potrivit.js"></script>
   <script type="module" src="js/cont.js"></script>
+  <dialog id="dialog-meci">
+    <h2>Creeaza meci</h2>
+    <p id="meci-teren"></p>
+    <form id="form-meci">
+      <label for="meci-data">Data si ora</label>
+      <input type="datetime-local" id="meci-data" required>
+      <label for="meci-locuri">Numar total de jucatori</label>
+      <input type="number" id="meci-locuri" min="2" max="22" required>
+      <label for="meci-nivel">Nivel</label>
+      <select id="meci-nivel">
+        <option value="incepator">Incepator</option>
+        <option value="mediu" selected>Mediu</option>
+        <option value="avansat">Avansat</option>
+      </select>
+      <label for="meci-descriere">Descriere (optional)</label>
+      <textarea id="meci-descriere" maxlength="255" rows="3"></textarea>
+      <div class="butoane-dialog">
+        <button type="button" id="btn-renunta-meci">Renunta</button>
+        <button type="submit" id="btn-creeaza-meci">Creeaza meciul</button>
+      </div>
+    </form>
+    <div id="meci-neautentificat" hidden>
+      <p>Trebuie sa fii autentificat ca sa creezi un meci.</p>
+      <button type="button" id="btn-meci-login">Autentificare</button>
+    </div>
+    <div id="meci-creat" hidden>
+      <p id="text-meci-creat"></p>
+      <button type="button" id="btn-inchide-meci">Inchide</button>
+    </div>
+    <p id="mesaj-meci"></p>
+  </dialog>
+  <script type="module" src="js/meci.js"></script>
 </body>
 </html>
