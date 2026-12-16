@@ -49,6 +49,7 @@ form.addEventListener("submit", async (event) => {
     zonaTrimisa.hidden = false;
     afiseazaMesaj("", false);
     textTrimisa.textContent = "Multumim! Recenzia ta pentru " + terenCurent.nume + " (nota " + recenzie.nota + ") a fost salvata.";
+    document.dispatchEvent(new CustomEvent("recenzie-salvata", { detail: { id_teren: terenCurent.id_teren } }));
   } catch (eroare) {
     afiseazaMesaj(eroare.message, true);
   } finally {

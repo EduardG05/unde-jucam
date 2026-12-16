@@ -51,6 +51,7 @@ function afiseazaStarea() {
     const rol = utilizator.rol === "administrator" ? " (administrator)" : "";
     textConectat.textContent = "Conectat ca " + utilizator.nume + rol;
   }
+  document.dispatchEvent(new CustomEvent("sesiune-schimbata"));
 }
 
 function inchidePanoul() {

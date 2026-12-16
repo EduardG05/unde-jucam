@@ -553,3 +553,78 @@ arcgis-map {
   color: #b23a48;
   font-weight: bold;
 }
+
+#panou-meciuri {
+  width: 320px;
+  z-index: 12;
+}
+
+#panou-meciuri .antet-panou {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+#btn-inchide-meciuri {
+  width: auto;
+  margin: 0;
+  padding: 2px 9px;
+}
+
+#meciuri-nota {
+  margin: 4px 0 0;
+  font-weight: bold;
+  color: #e9a13b;
+}
+
+#panou-meciuri h3 {
+  margin: 14px 0 6px;
+  font-size: 15px;
+}
+
+.lista-teren {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-teren li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.lista-teren li.gol,
+.lista-teren .info {
+  color: #555555;
+}
+
+.lista-teren .descriere {
+  font-style: italic;
+}
+
+.butoane-meci {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.panou .butoane-meci button {
+  width: auto;
+  margin-top: 4px;
+  padding: 5px 10px;
+}
+
+#mesaj-meciuri {
+  margin: 8px 0 0;
+  color: #264653;
+}
+
+#mesaj-meciuri.eroare {
+  color: #b23a48;
+  font-weight: bold;
+}
