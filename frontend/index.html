@@ -12,7 +12,7 @@
   <nav id="meniu">
     <span id="meniu-titlu">Unde jucam?</span>
     <button type="button" class="meniu-link activ" id="meniu-harta">Harta</button>
-    <button type="button" class="meniu-link" id="meniu-meciuri" hidden disabled title="Disponibil in curand">Meciurile mele</button>
+    <button type="button" class="meniu-link" id="meniu-meciuri" hidden>Meciurile mele</button>
     <button type="button" class="meniu-link" id="meniu-admin" hidden disabled title="Disponibil in curand">Administrare</button>
     <div id="meniu-cont">
       <button type="button" class="meniu-link" id="btn-meniu-cont">Autentificare</button>
@@ -152,5 +152,14 @@
     <p id="mesaj-recenzie"></p>
   </dialog>
   <script type="module" src="js/recenzie.js"></script>
+  <dialog id="dialog-meciurile-mele">
+    <h2>Meciurile mele</h2>
+    <ul id="lista-meciurile-mele"></ul>
+    <p id="mesaj-meciurile-mele"></p>
+    <div class="butoane-dialog">
+      <button type="button" id="btn-inchide-meciurile-mele">Inchide</button>
+    </div>
+  </dialog>
+  <script type="module" src="js/meciurile-mele.js"></script>
 </body>
 </html>

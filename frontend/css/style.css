@@ -386,3 +386,87 @@ arcgis-map {
   color: #b23a48;
   font-weight: bold;
 }
+
+/* Meciurile mele */
+#dialog-meciurile-mele {
+  width: 400px;
+  max-height: 80vh;
+  padding: 16px 18px;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+#dialog-meciurile-mele::backdrop {
+  background: rgba(38, 70, 83, 0.45);
+}
+
+#dialog-meciurile-mele h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+#dialog-meciurile-mele button {
+  padding: 7px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#lista-meciurile-mele {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meci-al-meu {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: 1px solid #d8e2e0;
+  border-left: 4px solid #2a9d8f;
+  border-radius: 6px;
+}
+
+.meci-al-meu.inactiv {
+  border-left-color: #b8c4c2;
+  color: #6b7c80;
+}
+
+.meci-antet {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.meci-eticheta {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #e9f1ef;
+  color: #264653;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.meci-al-meu p {
+  margin: 6px 0 0;
+}
+
+.meci-al-meu .meci-descriere {
+  font-style: italic;
+}
+
+.meci-al-meu button {
+  margin-top: 8px;
+}
+
+#mesaj-meciurile-mele {
+  margin: 10px 0 0;
+  color: #264653;
+}
+
+#mesaj-meciurile-mele.eroare {
+  color: #b23a48;
+  font-weight: bold;
+}
