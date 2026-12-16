@@ -5,7 +5,8 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "dev": "node --watch src/server.js",
+    "creeaza-admin": "node db/creeaza-admin.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

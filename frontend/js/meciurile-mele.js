@@ -1,4 +1,5 @@
 import { cerereApi, citesteUtilizator } from "./api.js";
+import { incarcaNumeTerenuri, numeTeren, formateazaData } from "./nume-terenuri.js";
 
 const btnMeniu = document.querySelector("#meniu-meciuri");
 const dialog = document.querySelector("#dialog-meciurile-mele");
@@ -6,50 +7,9 @@ const lista = document.querySelector("#lista-meciurile-mele");
 const mesaj = document.querySelector("#mesaj-meciurile-mele");
 const btnInchide = document.querySelector("#btn-inchide-meciurile-mele");
 
-// Adresa stratului cu terenuri. In MySQL avem doar id_teren, numele sunt in ArcGIS.
-const URL_STRAT = "https://services3.arcgis.com/g2xj9oAyh6ZeDSBA/arcgis/rest/services/terenuri_v2/FeatureServer/0/query";
-const numeTerenuri = new Map();
-
 function afiseazaMesaj(text, eroare) {
   mesaj.textContent = text;
   mesaj.classList.toggle("eroare", eroare);
-}
-
-function formateazaData(text) {
-  const [zi, ora] = text.split(" ");
-  const [an, luna, ziua] = zi.split("-");
-  return ziua + "." + luna + "." + an + ", ora " + ora.slice(0, 5);
-}
-
-// Afla numele terenurilor care lipsesc din Map, cu o singura cerere catre ArcGIS.
-// Folosim direct serviciul REST cu cheia din config.js (si nu FeatureLayer), ca
-// ArcGIS sa nu deschida niciodata fereastra lui de login peste lista.
-async function incarcaNumeTerenuri(idTerenuri) {
-  const lipsa = idTerenuri.filter((id) => !numeTerenuri.has(id));
-  const cheie = window.esriConfig && window.esriConfig.apiKey;
-  if (lipsa.length === 0 || !cheie) {
-    return;
-  }
-  try {
-    const parametri = new URLSearchParams({
-      where: "id_teren IN (" + lipsa.join(",") + ")",
-      outFields: "id_teren,nume",
-      returnGeometry: "false",
-      f: "json",
-      token: cheie
-    });
-    const raspuns = await fetch(URL_STRAT, { method: "POST", body: parametri });
-    const date = await raspuns.json();
-    for (const teren of date.features || []) {
-      numeTerenuri.set(teren.attributes.id_teren, teren.attributes.nume);
-    }
-  } catch {
-    // Daca ArcGIS nu raspunde, afisam doar numarul terenului
-  }
-}
-
-function numeTeren(idTeren) {
-  return numeTerenuri.get(idTeren) || "Terenul " + idTeren;
 }
 
 // Ce se poate face cu un meci: anulare (organizator) sau retragere (participant)

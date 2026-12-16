@@ -1,6 +1,6 @@
 const express = require('express');
 const pool = require('../db');
-const { autentificat } = require('../middleware/auth');
+const { autentificat, areRol } = require('../middleware/auth');
 const { terenExista } = require('../terenuri');
 
 const router = express.Router();
@@ -44,6 +44,22 @@ router.get('/', async (req, res) => {
     [idTeren]
   );
 
+  res.json(meciuri.map((m) => ({ ...m, locuri_libere: m.locuri_totale - m.locuri_ocupate })));
+});
+
+// GET /api/meciuri/toate - toate meciurile deschise care nu au trecut (doar administrator)
+router.get('/toate', autentificat, areRol('administrator'), async (req, res) => {
+  const [meciuri] = await pool.execute(
+    `SELECT m.id_meci, m.id_teren, m.data_ora, m.locuri_totale, m.nivel, m.descriere,
+            m.id_organizator, u.nume AS organizator,
+            COUNT(p.id_utilizator) AS locuri_ocupate
+     FROM meciuri m
+     JOIN utilizatori u ON u.id_utilizator = m.id_organizator
+     LEFT JOIN participari p ON p.id_meci = m.id_meci
+     WHERE m.status = 'deschis' AND m.data_ora > NOW()
+     GROUP BY m.id_meci
+     ORDER BY m.data_ora`
+  );
   res.json(meciuri.map((m) => ({ ...m, locuri_libere: m.locuri_totale - m.locuri_ocupate })));
 });
 

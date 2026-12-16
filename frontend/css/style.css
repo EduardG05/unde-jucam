@@ -470,3 +470,86 @@ arcgis-map {
   color: #b23a48;
   font-weight: bold;
 }
+
+/* Administrare */
+#dialog-admin {
+  width: 460px;
+  max-height: 80vh;
+  padding: 16px 18px;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+#dialog-admin::backdrop {
+  background: rgba(38, 70, 83, 0.45);
+}
+
+#dialog-admin h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+#dialog-admin button {
+  padding: 7px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.taburi-admin {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #d8e2e0;
+}
+
+#dialog-admin .taburi-admin button {
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: #264653;
+}
+
+#dialog-admin .taburi-admin button.activ {
+  border-bottom-color: #2a9d8f;
+  font-weight: bold;
+}
+
+#lista-admin {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.element-admin {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: 1px solid #d8e2e0;
+  border-left: 4px solid #2a9d8f;
+  border-radius: 6px;
+}
+
+.element-admin.inactiv {
+  border-left-color: #b8c4c2;
+  color: #6b7c80;
+}
+
+.element-admin p {
+  margin: 6px 0 0;
+}
+
+.element-admin button {
+  margin-top: 8px;
+}
+
+#mesaj-admin {
+  margin: 10px 0 0;
+  color: #264653;
+}
+
+#mesaj-admin.eroare {
+  color: #b23a48;
+  font-weight: bold;
+}
