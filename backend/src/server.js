@@ -26,6 +26,7 @@ app.get('/api/health', async (req, res) => {
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/meciuri', require('./routes/meciuri'));
 app.use('/api/terenuri', require('./routes/terenuri'));
+app.use('/api/recenzii', require('./routes/recenzii'));
 app.use('/api/terenul-potrivit', require('./routes/terenul-potrivit'));
 
 // Orice eroare neprinsa ajunge aici

@@ -47,6 +47,31 @@ router.get('/', async (req, res) => {
   res.json(meciuri.map((m) => ({ ...m, locuri_libere: m.locuri_totale - m.locuri_ocupate })));
 });
 
+// GET /api/meciuri/ale-mele - meciurile la care e inscris utilizatorul logat (autentificat)
+// Include si meciurile pe care le organizeaza (organizatorul e inscris automat).
+// Intoarce si meciurile anulate sau trecute, ca pagina sa le poata afisa separat.
+router.get('/ale-mele', autentificat, async (req, res) => {
+  const [meciuri] = await pool.execute(
+    `SELECT m.id_meci, m.id_teren, m.data_ora, m.locuri_totale, m.nivel, m.descriere, m.status,
+            m.id_organizator, u.nume AS organizator,
+            (SELECT COUNT(*) FROM participari p2 WHERE p2.id_meci = m.id_meci) AS locuri_ocupate,
+            m.data_ora <= NOW() AS trecut
+     FROM participari p
+     JOIN meciuri m ON m.id_meci = p.id_meci
+     JOIN utilizatori u ON u.id_utilizator = m.id_organizator
+     WHERE p.id_utilizator = ?
+     ORDER BY m.data_ora`,
+    [req.utilizator.id_utilizator]
+  );
+
+  res.json(meciuri.map((m) => ({
+    ...m,
+    locuri_libere: m.locuri_totale - m.locuri_ocupate,
+    trecut: m.trecut === 1,
+    esti_organizator: m.id_organizator === req.utilizator.id_utilizator,
+  })));
+});
+
 // POST /api/meciuri - creare meci (autentificat)
 router.post('/', autentificat, async (req, res) => {
   const { id_teren, data_ora, locuri_totale, nivel, descriere } = req.body || {};
