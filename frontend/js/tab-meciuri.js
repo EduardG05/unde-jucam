@@ -1,14 +1,14 @@
 import { cerereApi, citesteUtilizator } from "./api.js";
 import { deschideFormularRecenzie } from "./recenzie.js";
+import { arataTab } from "./panou-lateral.js";
 
 const harta = document.querySelector("#harta");
-const panou = document.querySelector("#panou-meciuri");
+const detalii = document.querySelector("#meciuri-detalii");
 const titlu = document.querySelector("#meciuri-titlu");
 const textNota = document.querySelector("#meciuri-nota");
 const listaMeciuri = document.querySelector("#lista-meciuri");
 const listaRecenzii = document.querySelector("#lista-recenzii");
 const btnRecenzie = document.querySelector("#btn-recenzie-teren");
-const btnInchide = document.querySelector("#btn-inchide-meciuri");
 const mesaj = document.querySelector("#mesaj-meciuri");
 
 const reactiveUtils = await $arcgis.import("@arcgis/core/core/reactiveUtils.js");
@@ -153,7 +153,8 @@ export async function afiseazaMeciurileTerenului(teren) {
   listaMeciuri.innerHTML = "";
   listaRecenzii.innerHTML = "";
   afiseazaMesaj("Se incarca...", false);
-  panou.hidden = false;
+  detalii.hidden = false;
+  arataTab("panou-meciuri");
   await incarca();
 }
 
@@ -190,10 +191,6 @@ btnRecenzie.addEventListener("click", () => {
   }
 });
 
-btnInchide.addEventListener("click", () => {
-  panou.hidden = true;
-  terenCurent = null;
-});
 
 document.addEventListener("recenzie-salvata", () => incarca());
 document.addEventListener("sesiune-schimbata", () => incarca());

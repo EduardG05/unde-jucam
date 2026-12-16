@@ -7,6 +7,8 @@ html, body {
 arcgis-map {
   display: block;
   height: calc(100% - 46px);
+  margin-left: 340px;
+  width: calc(100% - 340px);
 }
 .panou {
   position: absolute;
@@ -83,14 +85,6 @@ arcgis-map {
 #mesaj-tp.eroare {
   color: #b23a48;
   font-weight: bold;
-}
-
-#panou-filtre {
-  top: auto;
-  right: auto;
-  bottom: 30px;
-  left: 15px;
-  width: 260px;
 }
 
 #panou-filtre input[type="number"] {
@@ -554,24 +548,6 @@ arcgis-map {
   font-weight: bold;
 }
 
-#panou-meciuri {
-  width: 320px;
-  z-index: 12;
-}
-
-#panou-meciuri .antet-panou {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-#btn-inchide-meciuri {
-  width: auto;
-  margin: 0;
-  padding: 2px 9px;
-}
-
 #meciuri-nota {
   margin: 4px 0 0;
   font-weight: bold;
@@ -627,4 +603,50 @@ arcgis-map {
 #mesaj-meciuri.eroare {
   color: #b23a48;
   font-weight: bold;
+}
+
+#panou-lateral {
+  top: 46px;
+  left: 0;
+  right: auto;
+  width: 340px;
+  height: calc(100% - 46px);
+  max-height: none;
+  border-radius: 0;
+  box-sizing: border-box;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.15);
+}
+
+#panou-lateral [hidden] {
+  display: none;
+}
+
+#taburi {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #dddddd;
+}
+
+.panou #taburi .tab {
+  flex: 1;
+  width: auto;
+  margin: 0;
+  padding: 8px 4px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: #555555;
+  font-weight: bold;
+}
+
+.panou #taburi .tab.activ {
+  border-bottom-color: #2a9d8f;
+  background: transparent;
+  color: #264653;
+}
+
+#panou-filtre > h2,
+#panou-tp > h2 {
+  display: none;
 }
