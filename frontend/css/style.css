@@ -650,3 +650,44 @@ arcgis-map {
 #panou-tp > h2 {
   display: none;
 }
+
+#rezultat-tp {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #dddddd;
+}
+
+#rezultat-tp h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+#rezultat-teren {
+  margin: 0;
+  font-weight: bold;
+  color: #264653;
+}
+
+#rezultat-timp {
+  margin: 4px 0 8px;
+}
+
+#rezultat-jucatori {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#rezultat-jucatori li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.culoare-ruta {
+  flex-shrink: 0;
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+}

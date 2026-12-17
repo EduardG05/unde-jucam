@@ -1,4 +1,5 @@
 import { CONTUR_BUCURESTI } from "./contur-bucuresti.js";
+import { cerereApi, citesteUtilizator } from "./api.js";
 
 const harta = document.querySelector("#harta");
 const cautare = document.querySelector("#cautare-jucator");
@@ -7,11 +8,16 @@ const btnClick = document.querySelector("#btn-click");
 const btnCalculeaza = document.querySelector("#btn-calculeaza");
 const modDeplasare = document.querySelector("#mod-deplasare");
 const mesaj = document.querySelector("#mesaj-tp");
+const zonaRezultat = document.querySelector("#rezultat-tp");
+const textTeren = document.querySelector("#rezultat-teren");
+const textTimp = document.querySelector("#rezultat-timp");
+const listaTimpi = document.querySelector("#rezultat-jucatori");
 
 const MIN_JUCATORI = 2;
 const MAX_JUCATORI = 10;
 const NUMAR_TERENURI = 8;
 const RAZA_KM = 20;
+const CULORI_RUTE = ["#e76f51", "#2a9d8f", "#6a4c93", "#f4a261", "#264653", "#e9c46a", "#8ab17d", "#b5838d", "#457b9d", "#d62828"];
 
 const [Graphic, GraphicsLayer, Point] = await $arcgis.import([
   "@arcgis/core/Graphic.js",
@@ -21,7 +27,9 @@ const [Graphic, GraphicsLayer, Point] = await $arcgis.import([
 
 await harta.viewOnReady();
 
+const stratRezultat = new GraphicsLayer({ title: "Rezultat Terenul potrivit" });
 const stratJucatori = new GraphicsLayer({ title: "Jucatori" });
+harta.map.add(stratRezultat);
 harta.map.add(stratJucatori);
 
 let jucatori = [];
@@ -54,6 +62,45 @@ function inBucuresti(lon, lat) {
     }
   }
   return inauntru;
+}
+
+function stergeRezultat() {
+  stratRezultat.removeAll();
+  zonaRezultat.hidden = true;
+}
+
+function afiseazaRezultat(rezultat) {
+  const recomandat = rezultat.recomandat;
+  stratRezultat.removeAll();
+  (recomandat.rute_jucatori || []).forEach((ruta, i) => {
+    if (!ruta) {
+      return;
+    }
+    stratRezultat.add(new Graphic({
+      geometry: { type: "polyline", paths: ruta.paths, spatialReference: { wkid: 4326 } },
+      symbol: { type: "simple-line", color: CULORI_RUTE[i % CULORI_RUTE.length], width: 4 }
+    }));
+  });
+  stratRezultat.add(new Graphic({
+    geometry: { type: "point", longitude: recomandat.lon, latitude: recomandat.lat },
+    symbol: { type: "simple-marker", style: "circle", color: [0, 0, 0, 0], size: 26, outline: { color: [38, 70, 83], width: 4 } }
+  }));
+  textTeren.textContent = "Teren recomandat: " + recomandat.nume;
+  textTimp.textContent = "Timp maxim: " + recomandat.timp_maxim + " min | Suma: " + recomandat.suma + " min";
+  listaTimpi.innerHTML = "";
+  recomandat.timpi_jucatori.forEach((timp, i) => {
+    const li = document.createElement("li");
+    const culoare = document.createElement("span");
+    culoare.className = "culoare-ruta";
+    culoare.style.background = CULORI_RUTE[i % CULORI_RUTE.length];
+    const text = document.createElement("span");
+    text.textContent = "Jucator " + (i + 1) + ": " + timp + " min";
+    li.appendChild(culoare);
+    li.appendChild(text);
+    listaTimpi.appendChild(li);
+  });
+  zonaRezultat.hidden = false;
+  harta.goTo(stratRezultat.graphics.toArray()).catch(() => {});
 }
 
 function afiseazaLista() {
@@ -90,6 +137,7 @@ function adaugaJucator(punct, eticheta) {
   stratJucatori.add(grafic);
   jucatori.push({ id: id, eticheta: eticheta, grafic: grafic });
   afiseazaLista();
+  stergeRezultat();
   afiseazaMesaj("", false);
 }
 
@@ -98,6 +146,7 @@ function stergeJucator(id) {
   stratJucatori.remove(jucator.grafic);
   jucatori = jucatori.filter((j) => j.id !== id);
   afiseazaLista();
+  stergeRezultat();
   afiseazaMesaj("", false);
 }
 
@@ -167,9 +216,15 @@ async function cautaTerenuriApropiate(centru) {
   return terenuri.slice(0, NUMAR_TERENURI);
 }
 
+modDeplasare.addEventListener("change", stergeRezultat);
+
 btnCalculeaza.addEventListener("click", async () => {
   if (jucatori.length < MIN_JUCATORI) {
     afiseazaMesaj("Adauga cel putin " + MIN_JUCATORI + " jucatori.", true);
+    return;
+  }
+  if (!citesteUtilizator()) {
+    afiseazaMesaj("Autentifica-te ca sa folosesti Terenul potrivit.", true);
     return;
   }
   const centru = centrulGrupului();
@@ -197,7 +252,16 @@ btnCalculeaza.addEventListener("click", async () => {
       lon: t.lon
     }))
   };
-  console.log(date);
-  console.table(terenuri.map((t) => ({ nume: t.nume, distanta_km: t.distanta.toFixed(2) })));
-  afiseazaMesaj(terenuri.length + " terenuri candidate pentru " + jucatori.length + " jucatori.", false);
+  btnCalculeaza.disabled = true;
+  afiseazaMesaj("Se calculeaza rutele pentru " + jucatori.length + " jucatori si " + terenuri.length + " terenuri...", false);
+  try {
+    const rezultat = await cerereApi("/api/terenul-potrivit", "POST", date);
+    afiseazaRezultat(rezultat);
+    afiseazaMesaj("", false);
+  } catch (eroare) {
+    stergeRezultat();
+    afiseazaMesaj(eroare.message, true);
+  } finally {
+    btnCalculeaza.disabled = false;
+  }
 });
