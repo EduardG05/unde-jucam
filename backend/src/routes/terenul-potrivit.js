@@ -1,6 +1,6 @@
 const express = require("express");
 const { autentificat } = require("../middleware/auth");
-const { calculeazaTimpi } = require("../rutare");
+const { calculeazaTimpiSiRute } = require("../rutare");
 const { alegeTerenul } = require("../minimax");
 
 const router = express.Router();
@@ -65,8 +65,11 @@ router.post("/", autentificat, async (req, res) => {
   const terenuri = req.body.terenuri.map((t) => ({ id_teren: t.id_teren, nume: t.nume.trim(), lat: t.lat, lon: t.lon }));
 
   let timpi;
+  let rute;
   try {
-    timpi = await calculeazaTimpi(jucatori, terenuri, mod);
+    const rezultat = await calculeazaTimpiSiRute(jucatori, terenuri, mod);
+    timpi = rezultat.timpi;
+    rute = rezultat.rute;
   } catch (err) {
     console.error(err.message);
     return res.status(502).json({ eroare: "Serviciul de rutare ArcGIS nu a raspuns, incearca din nou" });
@@ -84,7 +87,8 @@ router.post("/", autentificat, async (req, res) => {
       lon: recomandat.teren.lon,
       timp_maxim: rotunjeste(recomandat.timp_maxim),
       suma: rotunjeste(recomandat.suma),
-      timpi_jucatori: timpi.map((rand) => rotunjeste(rand[k]))
+      timpi_jucatori: timpi.map((rand) => rotunjeste(rand[k])),
+      rute_jucatori: rute.map((rand) => rand[k])
     },
     clasament: clasament.map((c) => ({
       id_teren: c.teren.id_teren,

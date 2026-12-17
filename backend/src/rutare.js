@@ -35,7 +35,8 @@ async function timpRuta(jucator, teren, mod, modJson) {
     f: "json",
     token: cheieArcgis(),
     stops: jucator.lon + "," + jucator.lat + ";" + teren.lon + "," + teren.lat,
-    returnDirections: "false"
+    returnDirections: "false",
+    outSR: "4326"
   });
   if (modJson) {
     params.append("travelMode", modJson);
@@ -48,14 +49,14 @@ async function timpRuta(jucator, teren, mod, modJson) {
   if (!date.routes || date.routes.features.length === 0) {
     throw new Error("ArcGIS nu a gasit ruta pana la terenul " + teren.id_teren);
   }
-  const atribute = date.routes.features[0].attributes;
-  if (mod === "pe_jos") {
-    return atribute.Total_WalkTime ?? atribute.Total_TravelTime;
-  }
-  return atribute.Total_TravelTime;
+  const ruta = date.routes.features[0];
+  const timp = mod === "pe_jos"
+    ? ruta.attributes.Total_WalkTime ?? ruta.attributes.Total_TravelTime
+    : ruta.attributes.Total_TravelTime;
+  return { timp: timp, geometrie: ruta.geometry };
 }
 
-async function calculeazaTimpi(jucatori, terenuri, mod) {
+async function calculeazaTimpiSiRute(jucatori, terenuri, mod) {
   const modJson = mod === "pe_jos" ? await obtineModPeJos() : null;
   const perechi = [];
   jucatori.forEach((jucator, i) => {
@@ -64,14 +65,21 @@ async function calculeazaTimpi(jucatori, terenuri, mod) {
     });
   });
   const timpi = jucatori.map(() => terenuri.map(() => null));
+  const rute = jucatori.map(() => terenuri.map(() => null));
   for (let start = 0; start < perechi.length; start += CERERI_SIMULTANE) {
     const grup = perechi.slice(start, start + CERERI_SIMULTANE);
     const rezultate = await Promise.all(grup.map((p) => timpRuta(p.jucator, p.teren, mod, modJson)));
     grup.forEach((p, index) => {
-      timpi[p.i][p.k] = rezultate[index];
+      timpi[p.i][p.k] = rezultate[index].timp;
+      rute[p.i][p.k] = rezultate[index].geometrie;
     });
   }
-  return timpi;
+  return { timpi: timpi, rute: rute };
 }
 
-module.exports = { calculeazaTimpi };
+async function calculeazaTimpi(jucatori, terenuri, mod) {
+  const rezultat = await calculeazaTimpiSiRute(jucatori, terenuri, mod);
+  return rezultat.timpi;
+}
+
+module.exports = { calculeazaTimpi, calculeazaTimpiSiRute };
