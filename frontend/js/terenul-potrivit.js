@@ -1,5 +1,6 @@
 import { CONTUR_BUCURESTI } from "./contur-bucuresti.js";
 import { cerereApi, citesteUtilizator } from "./api.js";
+import { deschideFormularMeci } from "./meci.js";
 
 const harta = document.querySelector("#harta");
 const cautare = document.querySelector("#cautare-jucator");
@@ -12,6 +13,7 @@ const zonaRezultat = document.querySelector("#rezultat-tp");
 const textTeren = document.querySelector("#rezultat-teren");
 const textTimp = document.querySelector("#rezultat-timp");
 const listaTimpi = document.querySelector("#rezultat-jucatori");
+const btnMeciAici = document.querySelector("#btn-meci-aici");
 
 const MIN_JUCATORI = 2;
 const MAX_JUCATORI = 10;
@@ -64,7 +66,10 @@ function inBucuresti(lon, lat) {
   return inauntru;
 }
 
+let terenRecomandat = null;
+
 function stergeRezultat() {
+  terenRecomandat = null;
   stratRezultat.removeAll();
   zonaRezultat.hidden = true;
 }
@@ -202,12 +207,13 @@ async function cautaTerenuriApropiate(centru) {
   interogare.units = "kilometers";
   interogare.spatialRelationship = "intersects";
   interogare.returnGeometry = true;
-  interogare.outFields = ["id_teren", "nume"];
+  interogare.outFields = ["id_teren", "nume", "jucatori_echipa"];
   interogare.outSpatialReference = { wkid: 4326 };
   const rezultat = await strat.queryFeatures(interogare);
   const terenuri = rezultat.features.map((f) => ({
     id_teren: f.attributes.id_teren,
     nume: f.attributes.nume,
+    jucatori_echipa: f.attributes.jucatori_echipa,
     lat: f.geometry.latitude,
     lon: f.geometry.longitude,
     distanta: distantaKm(centru.lat, centru.lon, f.geometry.latitude, f.geometry.longitude)
@@ -257,6 +263,7 @@ btnCalculeaza.addEventListener("click", async () => {
   try {
     const rezultat = await cerereApi("/api/terenul-potrivit", "POST", date);
     afiseazaRezultat(rezultat);
+    terenRecomandat = terenuri.find((t) => t.id_teren === rezultat.recomandat.id_teren);
     if (rezultat.plan_b) {
       afiseazaMesaj("Rutarea ArcGIS nu a raspuns. Timpii sunt estimati din distanta in linie dreapta.", true);
     } else {
@@ -268,4 +275,15 @@ btnCalculeaza.addEventListener("click", async () => {
   } finally {
     btnCalculeaza.disabled = false;
   }
+});
+
+btnMeciAici.addEventListener("click", () => {
+  if (!terenRecomandat) {
+    return;
+  }
+  deschideFormularMeci({
+    id_teren: terenRecomandat.id_teren,
+    nume: terenRecomandat.nume,
+    jucatori_echipa: terenRecomandat.jucatori_echipa
+  });
 });
