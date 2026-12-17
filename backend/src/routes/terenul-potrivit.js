@@ -77,6 +77,13 @@ router.post("/", autentificat, async (req, res) => {
 
   const { recomandat, clasament } = alegeTerenul(timpi, terenuri);
   const k = terenuri.indexOf(recomandat.teren);
+  const sumaAfisata = (index) => {
+    let total = 0;
+    timpi.forEach((rand) => {
+      total += rotunjeste(rand[index]);
+    });
+    return rotunjeste(total);
+  };
 
   res.json({
     mod: mod,
@@ -86,7 +93,7 @@ router.post("/", autentificat, async (req, res) => {
       lat: recomandat.teren.lat,
       lon: recomandat.teren.lon,
       timp_maxim: rotunjeste(recomandat.timp_maxim),
-      suma: rotunjeste(recomandat.suma),
+      suma: sumaAfisata(k),
       timpi_jucatori: timpi.map((rand) => rotunjeste(rand[k])),
       rute_jucatori: rute.map((rand) => rand[k])
     },
@@ -94,7 +101,7 @@ router.post("/", autentificat, async (req, res) => {
       id_teren: c.teren.id_teren,
       nume: c.teren.nume,
       timp_maxim: rotunjeste(c.timp_maxim),
-      suma: rotunjeste(c.suma)
+      suma: sumaAfisata(terenuri.indexOf(c.teren))
     }))
   });
 });
