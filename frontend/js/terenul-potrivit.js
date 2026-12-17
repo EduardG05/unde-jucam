@@ -78,7 +78,7 @@ function afiseazaRezultat(rezultat) {
     }
     stratRezultat.add(new Graphic({
       geometry: { type: "polyline", paths: ruta.paths, spatialReference: { wkid: 4326 } },
-      symbol: { type: "simple-line", color: CULORI_RUTE[i % CULORI_RUTE.length], width: 4 }
+      symbol: { type: "simple-line", color: CULORI_RUTE[i % CULORI_RUTE.length], width: 4, style: rezultat.plan_b ? "dash" : "solid" }
     }));
   });
   stratRezultat.add(new Graphic({
@@ -257,7 +257,11 @@ btnCalculeaza.addEventListener("click", async () => {
   try {
     const rezultat = await cerereApi("/api/terenul-potrivit", "POST", date);
     afiseazaRezultat(rezultat);
-    afiseazaMesaj("", false);
+    if (rezultat.plan_b) {
+      afiseazaMesaj("Rutarea ArcGIS nu a raspuns. Timpii sunt estimati din distanta in linie dreapta.", true);
+    } else {
+      afiseazaMesaj("", false);
+    }
   } catch (eroare) {
     stergeRezultat();
     afiseazaMesaj(eroare.message, true);
